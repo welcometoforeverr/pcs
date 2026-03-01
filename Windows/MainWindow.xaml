@@ -1,0 +1,108 @@
+<Window x:Class="LibraryManagement.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление библиотекой" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Библиотека книг" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="5">
+                    <TextBlock Text="Поиск по названию:"/>
+                    <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="5">
+                    <TextBlock Text="Фильтр по автору:"/>
+                    <ComboBox x:Name="AuthorFilterComboBox" 
+                              DisplayMemberPath="FullName" 
+                              SelectionChanged="Filter_Changed"
+                              Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="5">
+                    <TextBlock Text="Фильтр по жанру:"/>
+                    <ComboBox x:Name="GenreFilterComboBox" 
+                              DisplayMemberPath="Name" 
+                              SelectionChanged="Filter_Changed"
+                              Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="3" Content="Сбросить фильтры" 
+                        Click="ClearFilters_Click" 
+                        Margin="5" Padding="10,5" 
+                        VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <DataGrid x:Name="BooksDataGrid" Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="200"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.FullName}" Width="150"/>
+                <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="120"/>
+                <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="70"/>
+                <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="120"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding QuantityInStock}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Добавить книгу" 
+                    Click="AddBook_Click" 
+                    Padding="15,5" Margin="5"/>
+
+            <Button Grid.Column="1" Content="Редактировать книгу" 
+                    Click="EditBook_Click" 
+                    Padding="15,5" Margin="5"/>
+
+            <Button Grid.Column="2" Content="Удалить книгу" 
+                    Click="DeleteBook_Click" 
+                    Padding="15,5" Margin="5"/>
+
+            <Button Grid.Column="3" Content="Управление авторами" 
+                    Click="ManageAuthors_Click" 
+                    Padding="15,5" Margin="5"/>
+
+            <Button Grid.Column="4" Content="Управление жанрами" 
+                    Click="ManageGenres_Click" 
+                    Padding="15,5" Margin="5"/>
+
+            <TextBlock Grid.Column="5" 
+                       x:Name="TotalBooksText" 
+                       Text="Всего книг: 0" 
+                       VerticalAlignment="Center" 
+                       FontWeight="Bold" 
+                       Margin="10"/>
+        </Grid>
+    </Grid>
+</Window>
